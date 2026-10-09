@@ -1,278 +1,86 @@
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Dashboard layout. Appearance and behavior belong to components.css. */
+.shell { width: min(var(--shell-width), 100%); margin-inline: auto }
+.topbar { border-bottom: var(--divider) }
+.topbar .shell, .brand, .tools, .actions, .content-title { display: flex; align-items: center }
+.topbar .shell { min-height: var(--header-height); padding-right: var(--gutter) }
+.brand { width: var(--rail); padding-left: var(--space-6); gap: var(--space-3); font-size: var(--type-brand); font-weight: var(--weight-bold); color: var(--ink); letter-spacing: var(--tracking-title); white-space: nowrap }
+.brand img { width: var(--brand-size); height: var(--brand-size) }
+.dark .brand img { filter: brightness(0) invert(1) }
+.topbar .navigation { margin-left: var(--gutter) }
+.tools { gap: var(--space-1); border-left: var(--divider); padding-left: var(--space-4); margin-left: var(--space-4) }
+.actions { margin-left: auto; gap: var(--space-2) }
+#updated { color: var(--muted); font-size: var(--type-small); margin-right: var(--space-2) }
+.workspace {
+    display: grid; grid-template-columns: var(--rail) minmax(0, 1fr);
+    min-height: calc(100dvh - var(--header-height) - var(--stroke));
 }
+aside { background: var(--surface); border-right: var(--divider); padding: var(--space-8) 0 }
+.machine { padding: 0 var(--space-6) var(--space-6) }
+.machine span { display: block; color: var(--muted); font-size: var(--type-small); margin-bottom: var(--space-1) }
+.machine strong { font-size: var(--type-heading); overflow-wrap: anywhere }
+.system-summary { margin: var(--space-6); font-size: var(--type-small); border-top: var(--divider); padding-top: var(--space-4) }
+.content { padding: var(--space-8) var(--gutter); min-width: 0 }
+.content-title { gap: var(--space-4); margin-bottom: var(--space-5); min-height: var(--control-height) }
+.content-title h1 { color: var(--metric-color) }
+body:is([data-page="compare"],[data-page="processes"],[data-page="hardware"]) h1 { color: var(--ink) }
+.model { font-size: var(--type-label); font-weight: var(--weight-medium); overflow-wrap: anywhere; color: var(--muted) }
+.cursor-time { margin-left: auto; font-size: var(--type-small); color: var(--muted) }
 
-@font-face {
-    font-family: SUIT-Variable;
-    src: url('/static/fonts/SUIT-Variable.woff2') format("woff2")
-    font-size: medium;
-    font-style: normal;
-}
+.view, .model, .history .trace { display: none }
+body[data-page="overview"] .model { display: inline }
+body:is([data-page="processes"],[data-page="hardware"]) :is(.history,.content-title .choice-group) { display: none }
+body[data-page="overview"] :is(.cpu-detail, .trace.cpu),
+body[data-page="memory"] :is(.memory-detail, .trace.memory),
+body[data-page="network"] :is(.network, .trace.traffic),
+body[data-page="disk"] :is(.io-detail, .trace.io),
+body[data-page="processes"] .processes,
+body[data-page="hardware"] .hardware,
+body[data-page="compare"] .trace { display: grid }
+.view { gap: var(--panel-gap); grid-template-columns: minmax(0, 1fr) }
+.cpu-detail, .memory-detail { grid-template-columns: minmax(0, 1.4fr) minmax(var(--details-min-width), 1fr); align-items: start }
+.hardware { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.wide { grid-column: 1 / -1 }
+.view:not(.cpu-detail,.memory-detail) > .panel { border-top: var(--divider); padding-top: var(--space-4) }
+.history { margin-bottom: var(--space-8) }
+.network p { margin-top: var(--space-4) }
+.memory-detail-panel .meter { margin: var(--space-2) 0 var(--space-6) }
+.processes .choice-group { margin: var(--space-5) 0 var(--space-3) }
 
-body {
-    font-family: SUIT-Variable, sans-serif;
-    background: #f9f9f9;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    animation: fadeInUp 1s ease forwards;
-    opacity: 0;
-    color: #000 !important;
-    padding: 20px;
-    margin: 0;
-    box-sizing: border-box;
+@media (max-width: 1130px) {
+    .topbar .navigation { gap: var(--space-5) }
+    .tools { padding-left: var(--space-2); margin-left: var(--space-2) }
+    .machine { padding-inline: var(--space-4) }
+    .system-summary { margin-inline: var(--space-4) }
+    .cpu-detail, .memory-detail { grid-template-columns: minmax(0, 1fr) minmax(var(--details-min-width), .95fr) }
+    .content-title { flex-wrap: wrap }
 }
-
-.refresh-container {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-    gap: 10px;
+@media (max-width: 975px) {
+    .topbar .shell { padding: var(--space-3) var(--gutter) 0; flex-wrap: wrap; gap: var(--space-2) }
+    .brand { padding-left: 0; width: auto }
+    .topbar .navigation { order: 3; flex: 1 0 100%; margin-left: 0; height: calc(var(--control-height) + var(--space-2)); gap: var(--space-8) }
+    .cpu-detail, .memory-detail, .hardware { grid-template-columns: minmax(0, 1fr) }
+    .content-title .model { order: 3; flex-basis: 100%; font-size: var(--type-body) }
+    .content-title { gap: var(--space-2) }
 }
-
-.last-updated {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 14px;
-    padding-bottom: 20px;
-    color: #666;
+@media (max-width: 800px) {
+    .workspace { display: block }
+    aside { padding: 0; border-right: 0; border-bottom: var(--divider) }
+    .machine { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-3) var(--space-4) 0 }
+    .machine strong { font-size: var(--type-body) }
+    .machine span { margin: 0 }
+    .system-summary { display: none }
+    .content { padding-top: var(--space-5) }
+    .content-title { margin-bottom: var(--space-4) }
+    .history { margin-bottom: var(--space-5) }
 }
-
-.os-info {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 14px;
-    padding-bottom: 20px;
-    color: #666;
+@media (max-width: 620px) {
+    .topbar .shell { padding-top: var(--space-2) }
+    .topbar .navigation { justify-content: space-between; gap: var(--space-1) }
+    .brand { gap: var(--space-2) }
+    .tools { margin-left: auto; border: 0 }
+    .actions { order: 2; width: 100% }
+    .select-control { margin-left: auto }
 }
-
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    align-items: start;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.panel {
-    background: #fff !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    padding: 20px;
-    color: #000 !important;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-}
-
-h1 {
-    text-align: center;
-    margin: 20px 0;
-    color: #000 !important;
-    font-size: 32px;
-}
-
-h3 {
-    margin-top: 0;
-    color: #000 !important;
-    text-align: center;
-    margin-bottom: 10px;
-    font-size: 16px;
-}
-
-h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 18px;
-    text-align: center;
-    color: #000 !important;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-table {
-    width: 100%;
-    margin: 20px 0;
-    border-collapse: collapse;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    overflow: hidden;
-    box-sizing: border-box;
-    word-wrap: break-word;
-    table-layout: auto;
-    max-width: 100%;
-}
-
-th, td {
-    border-bottom: 1px solid #eee;
-    padding: 10px;
-    text-align: center;
-    font-size: 14px;
-    white-space: normal;
-    color: #000 !important;
-    box-sizing: border-box;
-}
-
-th {
-    background: #4CAF50 !important;
-    color: #fff !important;
-    font-weight: 600;
-}
-
-tr:hover {
-    background: #f7f7f7 !important;
-}
-
-canvas {
-    max-width: 200px;
-    margin: 20px auto;
-    display: block;
-    width: auto;
-    height: auto;
-    box-sizing: border-box;
-}
-
-.disk-scroll-wrapper {
-    overflow-x: auto;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.dark-mode {
-    background: #222;
-    color: #eee !important;
-}
-
-.dark-mode h1,
-.dark-mode h2,
-.dark-mode h3,
-.dark-mode p,
-.dark-mode a,
-.dark-mode .last-updated {
-    color: #eee !important;
-}
-
-.dark-mode .panel {
-    background: #333 !important;
-    color: #eee !important;
-}
-
-.dark-mode table {
-    background: #444 !important;
-}
-
-.dark-mode table th {
-    background: #4CAF50 !important;
-    color: #fff !important;
-}
-
-.dark-mode table td,
-.dark-mode table th {
-    color: #eee !important;
-}
-
-.dark-mode tr:hover {
-    background: #555 !important;
-}
-
-.dark-mode .refresh-button,
-.dark-mode .dark-mode-button {
-    background: #4CAF50 !important;
-    color: #fff !important;
-}
-
-.dark-mode footer {
-    background: #333;
-    border-top: 1px solid #555;
-    color: #eee !important;
-}
-
-.dark-mode #memUsageDetails {
-    color: #eee !important;
-}
-
-h1, h2, h3, table, canvas, footer, .refresh-container, .last-updated {
-    opacity: 0;
-    animation: fadeInUp 0.8s ease forwards;
-}
-
-.refresh-container {
-    animation-delay: 0.4s;
-}
-
-h1 {
-    animation-delay: 0.2s;
-}
-
-h3 {
-    animation-delay: 0.25s;
-}
-
-.last-updated {
-    animation-delay: 0.3s;
-}
-
-h2 {
-    animation-delay: 0.4s;
-}
-
-canvas {
-    animation-delay: 0.8s;
-}
-
-footer {
-    animation-delay: 1.0s;
-    margin-top: 8vh;
-    text-align: center;
-    padding: 20px;
-    font-size: 14px;
-    background: #f0f2f5;
-    border-top: 1px solid #ddd;
-    color: #555 !important;
-}
-
-.refresh-button,
-.dark-mode-button {
-    background: #4CAF50 !important;
-    color: #fff !important;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.3s ease;
-}
-.refresh-button:hover,
-.dark-mode-button:hover {
-    background: #45a049 !important;
-}
-
-footer .qr-container {
-    margin-top: 10px;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-a:hover {
-    text-decoration: underline;
-}
-
-#memUsageDetails {
-    text-align: center;
-    font-size: 16px;
-    margin-top: -10px;
-    color: #333;
+@media (max-width: 380px) {
+    .cursor-time { font-size: var(--type-caption) }
 }
