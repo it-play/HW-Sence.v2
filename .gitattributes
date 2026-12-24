@@ -1,2 +1,4 @@
 mvnw text eol=lf
 mvnw.cmd text eol=crlf
+hw-sence.sh text eol=lf
+hw-sence.ps1 text eol=crlf
