@@ -2,7 +2,7 @@ FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 COPY .mvn/ .mvn/
 COPY --chmod=755 mvnw ./
-COPY pom.xml ./
+COPY pom.xml LICENSE ./
 COPY src/ src/
 RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package
 
