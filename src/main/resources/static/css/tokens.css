@@ -1,0 +1,200 @@
+/* Palette and scale. Components consume the roles below rather than palette values. */
+:root {
+    --gray-0: #fff;
+    --gray-50: #f5f6f7;
+    --gray-100: #e4e7e9;
+    --gray-200: #d6dadd;
+    --gray-300: #b8bec3;
+    --gray-350: #bbc6cf;
+    --gray-500: #505d69;
+    --gray-600: #404549;
+    --gray-650: #393d41;
+    --gray-700: #34393e;
+    --gray-800: #26292c;
+    --gray-900: #202326;
+    --gray-950: #1c1e20;
+    --blue-300: #72bcff;
+    --blue-700: #075ebc;
+    --violet-300: #c7a0ff;
+    --violet-700: #7536b2;
+    --teal-300: #51dfad;
+    --teal-700: #007552;
+    --slate-200: #d0deed;
+    --slate-600: #364e69;
+    --orange-50: #fff6e7;
+    --orange-300: #ffab72;
+    --orange-600: #b44800;
+    --orange-800: #91430f;
+    --orange-950: #3a2b1c;
+    --green-300: #65c998;
+    --green-700: #187a50;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --weight-regular: 500;
+    --weight-medium: 600;
+    --weight-semibold: 700;
+    --weight-bold: 780;
+    --font-ui: SUIT, system-ui, sans-serif;
+    --type-caption: 13px;
+    --type-small: 14px;
+    --type-body: 15px;
+    --type-label: 17px;
+    --type-heading: 20px;
+    --type-brand: 21px;
+    --type-title: 28px;
+    --type-value: 34px;
+    --type-stat: 23px;
+    --leading-body: 1.45;
+    --leading-title: 1.25;
+    --tracking-body: -.014em;
+    --tracking-title: -.035em;
+    --stroke: 1px;
+    --stroke-emphasis: 3px;
+    --radius-control: 3px;
+    --radius-round: 50%;
+    --motion-refresh: 500ms;
+}
+
+/* Theme roles. Charts use the same roles for Canvas paint and for HTML legends. */
+:root {
+    color-scheme: light;
+    --paper: var(--gray-0);
+    --surface: var(--gray-50);
+    --track: var(--gray-100);
+    --rule: var(--gray-200);
+    --edge: var(--gray-300);
+    --ink: var(--gray-900);
+    --text: var(--gray-700);
+    --muted: var(--gray-500);
+    --primary: var(--blue-700);
+    --memory: var(--violet-700);
+    --disk: var(--teal-700);
+    --network: var(--orange-600);
+    --secondary: var(--slate-600);
+    --online: var(--green-700);
+    --warning: var(--orange-800);
+    --alert: var(--orange-50);
+    --grid: #dde3e7;
+}
+:root.dark {
+    color-scheme: dark;
+    --paper: var(--gray-950);
+    --surface: var(--gray-800);
+    --track: var(--gray-650);
+    --rule: var(--gray-600);
+    --edge: var(--gray-500);
+    --ink: var(--gray-50);
+    --text: var(--gray-200);
+    --muted: var(--gray-350);
+    --primary: var(--blue-300);
+    --memory: var(--violet-300);
+    --disk: var(--teal-300);
+    --network: var(--orange-300);
+    --secondary: var(--slate-200);
+    --online: var(--green-300);
+    --warning: var(--orange-300);
+    --alert: var(--orange-950);
+    --grid: #393f45;
+}
+
+/* Component contracts */
+:root {
+    --control-height: 36px;
+    --control-inset: var(--space-3);
+    --control-border: var(--stroke) solid var(--edge);
+    --control-focus: 2px solid var(--primary);
+    --control-active-text: var(--paper);
+    --divider: var(--stroke) solid var(--rule);
+    --panel-gap: var(--space-8);
+    --table-cell-block: 10px;
+    --table-cell-inline: var(--space-3);
+    --table-header: var(--surface);
+    --table-stripe: var(--track);
+    --device-preview-height: 54px;
+    --brand-size: var(--space-8);
+    --meter-height: var(--space-3);
+    --chart-primary: var(--primary);
+    --chart-secondary: var(--secondary);
+    --chart-axis: var(--text);
+    --chart-grid: var(--grid);
+    --chart-cursor: var(--ink);
+    --chart-font: var(--weight-medium) var(--type-small) var(--font-ui);
+    --chart-line-width: 2.4;
+    --chart-mini-line-width: 1.8;
+    --chart-dash: 7 4;
+    --chart-fill: .17;
+    --chart-mini-fill: .24;
+    --chart-pair-fill: .11;
+    --chart-point: 8px;
+    --chart-height: clamp(200px, 28vh, 340px);
+    --chart-compare-height: clamp(115px, 15vh, 200px);
+    --chart-core-height: var(--space-12);
+    --chart-core-min-width: 118px;
+    --details-min-width: 335px;
+    --rail: clamp(240px, 20vw, 285px);
+    --gutter: clamp(24px, 3vw, 48px);
+    --header-height: 64px;
+    --shell-width: 1472px;
+}
+
+/* The DOM and the canvas renderer inherit the same resource color, including in comparison mode. */
+:root, [data-metric="cpu"], [data-page="overview"] { --metric-color: var(--chart-primary) }
+[data-metric="memory"], [data-page="memory"], [data-sort="memory"] { --metric-color: var(--memory) }
+[data-metric="io"], [data-page="disk"] { --metric-color: var(--disk) }
+[data-metric="traffic"], [data-page="network"] { --metric-color: var(--network) }
+[data-metric] {
+    --metric-tint: color-mix(in srgb, var(--metric-color) 10%, var(--paper));
+    --metric-edge: color-mix(in srgb, var(--metric-color) 45%, var(--paper));
+}
+
+@media (max-width: 1130px) {
+    :root {
+        --gutter: var(--space-6);
+        --rail: 222px;
+        --panel-gap: var(--space-5);
+        --chart-core-min-width: 104px;
+        --details-min-width: 298px;
+        --type-stat: 20px;
+    }
+}
+@media (max-width: 975px) {
+    :root { --header-height: 94px; --chart-height: 185px }
+}
+@media (max-width: 800px) {
+    :root {
+        --gutter: var(--space-4);
+        --table-cell-inline: var(--space-2);
+        --device-preview-height: 38px;
+        --chart-core-min-width: 98px;
+    }
+}
+@media (max-width: 680px) {
+    :root {
+        --type-title: 22px;
+        --type-heading: 18px;
+        --type-label: 16px;
+        --type-body: 14px;
+        --type-brand: 18px;
+        --type-value: 25px;
+        --type-stat: 18px;
+        --chart-font: var(--weight-medium) var(--type-caption) var(--font-ui);
+    }
+}
+@media (max-width: 620px) {
+    :root {
+        --chart-height: 160px;
+        --chart-core-height: 36px;
+        --device-preview-height: 27px;
+        --brand-size: 26px;
+        --control-inset: 10px;
+    }
+}
+@media (max-width: 380px) {
+    :root { --control-inset: var(--space-2); --type-stat: 16px; --type-value: 21px }
+}

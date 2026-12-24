@@ -1,0 +1,14 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:18029:18029"
+    environment:
+      HW_SENCE_HOST_FILE: /metrics/status.json
+    volumes:
+      - type: bind
+        source: ./.hw-sence
+        target: /metrics
+        read_only: true
+        bind:
+          create_host_path: false

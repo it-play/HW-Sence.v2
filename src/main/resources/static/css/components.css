@@ -1,0 +1,157 @@
+/* Controls.kt */
+.icon, .icon svg { width: 1em; height: 1em; display: block; flex: none }
+.icon svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+.icon-button, .select-control, .choice-group {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-control); height: var(--control-height); color: var(--text);
+}
+.icon-button { width: var(--control-height); font-size: var(--type-heading) }
+.icon-button:hover, .select-control:hover, .choice-group button:hover { background: var(--surface); color: var(--ink) }
+.select-control, .choice-group { border: var(--control-border); font-weight: var(--weight-medium); font-size: var(--type-small) }
+.select-control { position: relative }
+.select-control .icon { position: absolute; pointer-events: none; right: var(--space-2); font-size: var(--type-body) }
+.select-control select { appearance: none; padding: 0 var(--space-8) 0 var(--control-inset); height: 100% }
+.select-control option { background: var(--paper) }
+.choice-group button { height: 100%; padding-inline: var(--control-inset); color: var(--muted) }
+.choice-group button + button { border-left: var(--control-border) }
+.choice-group button[aria-pressed=true] { background: var(--metric-color); color: var(--control-active-text) }
+.icon-button[aria-pressed=true] .icon:first-child, .icon-button[aria-pressed=false] .icon + .icon { display: none }
+@media (prefers-reduced-motion: no-preference) {
+    .icon-button.busy .icon { animation: rotate var(--motion-refresh) ease-out }
+    @keyframes rotate { to { transform: rotate(360deg) } }
+}
+.navigation { display: flex; align-self: stretch; gap: clamp(var(--space-5), 2.4vw, var(--space-12)) }
+.navigation a { display: flex; align-items: center; font-size: var(--type-body); font-weight: var(--weight-medium); color: var(--muted); position: relative }
+.navigation a[aria-current], .navigation a:hover { color: var(--ink) }
+.navigation a[aria-current] { font-weight: var(--weight-bold); color: var(--primary) }
+.navigation a[aria-current]::after {
+    position: absolute; content: ""; inset: auto 0 calc(-1 * var(--stroke)); height: var(--stroke-emphasis); background: currentColor;
+}
+.state { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; font-size: var(--type-small); font-weight: var(--weight-medium) }
+.state::before { content: ""; width: var(--space-2); height: var(--space-2); background: var(--online); border-radius: var(--radius-round) }
+.state.stopped { color: var(--muted) }
+.state.warn { color: var(--warning) }
+.state.stopped::before, .state.warn::before { background: currentColor }
+.notice {
+    background: var(--alert); color: var(--warning); border-left: var(--stroke-emphasis) solid;
+    padding: var(--space-3) var(--space-4); margin: var(--space-4) 0;
+}
+
+/* DataDisplay.kt */
+.panel { min-width: 0 }
+.panel-title { display: flex; gap: var(--space-3); align-items: center; min-height: var(--control-height); margin-bottom: var(--space-3) }
+.panel-title h2 { margin-right: auto }
+.facts { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 var(--space-3) }
+.facts dt, .facts dd { padding: var(--space-2) 0; overflow-wrap: anywhere }
+.facts dt { color: var(--muted) }
+.facts dd { text-align: right; font-weight: var(--weight-medium) }
+.meter { appearance: none; display: block; width: 100%; height: var(--meter-height); background: var(--track); border: none }
+.meter::-webkit-meter-bar { border: 0; border-radius: 0; background: var(--track) }
+.meter::-webkit-meter-optimum-value { background: var(--metric-color) }
+.meter::-moz-meter-bar { background: var(--metric-color) }
+.table-wrap { overflow-x: auto }
+.data-table { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: right }
+.data-table :is(td,th) { padding: var(--table-cell-block) var(--table-cell-inline) }
+.data-table th { font-weight: var(--weight-medium); color: var(--muted); font-size: var(--type-small); background: var(--table-header) }
+.data-table :is(td,th):first-child { text-align: left }
+.data-table tbody tr { border-bottom: var(--stroke) solid var(--table-stripe) }
+.data-table tbody tr:hover { background: var(--surface) }
+.data-table[data-ranking="cpu"] [data-metric="cpu"],
+.data-table[data-ranking="memory"] [data-metric="memory"] {
+    color: var(--metric-color);
+    font-weight: var(--weight-semibold);
+    background: var(--metric-tint);
+}
+.data-table th[aria-sort="descending"]::after { content: " ↓" }
+.data-table.compact { table-layout: fixed; --table-cell-inline: var(--space-2) }
+.data-table.compact th:first-child { width: 43% }
+.data-table.compact th:last-child { width: 33% }
+.data-table.compact td:first-child { overflow: hidden; text-overflow: ellipsis }
+@media (max-width: 800px) {
+    .panel-title { gap: var(--space-2); flex-wrap: wrap }
+    .data-table:not(.compact) :is(td,th):first-child {
+        position: sticky; left: 0; border-right: var(--divider);
+    }
+    .data-table:not(.compact) td:first-child {
+        min-width: 9ch; max-width: 16ch; white-space: normal; overflow-wrap: anywhere; background: var(--surface);
+    }
+}
+@media (max-width: 620px) {
+    .data-table.compact { --table-cell-inline: var(--space-1) }
+}
+
+/* Charts.kt */
+.device { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6) }
+.device:hover { background: var(--track) }
+.device[aria-current] { background: var(--metric-tint); box-shadow: inset var(--stroke-emphasis) 0 var(--metric-color) }
+.device:focus-visible { outline-offset: calc(-1 * var(--stroke-emphasis)) }
+.device canvas { width: 38%; height: var(--device-preview-height); border: var(--stroke) solid var(--metric-edge); background: var(--paper) }
+.device b, .device small { display: block }
+.device b { font-size: var(--type-label); color: var(--metric-color) }
+.device small { font-size: var(--type-body); margin-top: var(--space-1); white-space: nowrap; font-weight: var(--weight-medium) }
+.trace { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) }
+.readings { display: flex; align-items: flex-start; gap: var(--space-12) }
+.readings h3 { display: none }
+.stat { display: grid; gap: var(--space-1); white-space: nowrap }
+.stat span { font-size: var(--type-body); color: var(--muted); font-weight: var(--weight-medium) }
+.stat strong { font-size: var(--type-stat); line-height: var(--leading-title); letter-spacing: var(--tracking-title) }
+.stat:first-of-type strong { color: var(--metric-color) }
+.stat:not(.rate):first-of-type strong { font-size: var(--type-value); line-height: 1 }
+.stat:not(.rate) { min-width: 8ch }
+.stat:not(.rate):first-of-type { min-width: 12ch }
+.rate span { display: flex; align-items: center; gap: var(--space-2) }
+.rate span::before { content: ""; width: var(--space-6); border-top: var(--stroke-emphasis) solid var(--metric-color) }
+.rate + .rate span::before { border-top-style: dashed; border-color: var(--chart-secondary) }
+.rate + .rate strong { color: var(--chart-secondary) }
+.plot { min-width: 0; height: var(--chart-height) }
+canvas { display: block; width: 100%; height: 100%; touch-action: pan-y }
+canvas[data-ready] { cursor: crosshair }
+[data-page="compare"] .trace { grid-template-columns: 20ch minmax(0, 1fr); border-top: var(--divider); padding: var(--space-4) 0 }
+[data-page="compare"] .plot { height: var(--chart-compare-height) }
+[data-page="compare"] .readings { flex-direction: column; justify-content: center; gap: var(--space-2) }
+[data-page="compare"] .readings h3 { display: block; color: var(--metric-color) }
+[data-page="compare"] .stat { display: flex; gap: var(--space-2); justify-content: space-between; align-items: baseline; width: 100% }
+[data-page="compare"] .stat strong { font-size: var(--type-body) }
+[data-page="compare"] .stat:not(.rate):first-of-type strong { font-size: var(--type-stat) }
+.core-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--chart-core-min-width), 1fr));
+    gap: var(--space-4); max-height: 48vh; overflow: auto; scrollbar-width: thin;
+}
+.core { font-size: var(--type-small); min-width: 0 }
+.core div { display: flex; justify-content: space-between; margin-bottom: var(--space-1) }
+.core span { color: var(--muted) }
+.core b { font-weight: var(--weight-semibold) }
+.core canvas { height: var(--chart-core-height); background: var(--metric-tint); border-bottom: var(--stroke) solid var(--metric-edge) }
+@media (max-width: 1130px) {
+    .device { gap: var(--space-2); padding-inline: var(--space-4) }
+    .core-grid { gap: var(--space-3) }
+}
+@media (max-width: 975px) {
+    .readings { gap: var(--space-6) }
+    [data-page="compare"] .trace { gap: var(--space-2) }
+}
+@media (max-width: 800px) {
+    .devices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: var(--space-2) }
+    .device { justify-content: center; padding: var(--space-3) 0 }
+    .device[aria-current] { box-shadow: inset 0 calc(-1 * var(--stroke-emphasis)) var(--metric-color) }
+    .device b { font-size: var(--type-body) }
+    .device canvas { width: 32% }
+}
+@media (max-width: 620px) {
+    .device { flex-direction: column-reverse; padding: var(--space-2) 0; text-align: center; gap: var(--space-1) }
+    .device canvas { width: 78%; border: 0 }
+    .device small { font-size: var(--type-caption) }
+    .readings, [data-page="compare"] .readings { flex-direction: row; gap: var(--space-2); justify-content: space-between; flex-wrap: wrap }
+    .readings span { font-size: var(--type-caption) }
+    .stat:not(.rate), .stat:not(.rate):first-of-type { min-width: 0 }
+    .rate { flex: 1 }
+    [data-page="compare"] .trace { grid-template-columns: minmax(0, 1fr) }
+    [data-page="compare"] .readings h3 { width: 100% }
+    [data-page="compare"] .stat { display: grid; gap: var(--space-1); width: auto }
+    [data-page="compare"] .stat strong { font-size: var(--type-label) }
+    .core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-height: none }
+}
+@media (max-width: 380px) {
+    .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .device small { font-size: var(--type-caption); letter-spacing: var(--tracking-title) }
+}

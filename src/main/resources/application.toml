@@ -1,0 +1,8 @@
+[vaxcer.server]
+port = 18029
+
+[vaxcer.static]
+path = "/static"
+
+[vaxcer.health]
+enabled = false

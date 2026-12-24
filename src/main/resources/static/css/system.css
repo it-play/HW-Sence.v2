@@ -1,0 +1,30 @@
+@font-face {
+    font-family: SUIT;
+    src: url('../fonts/SUIT-Variable.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 100 900;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+body {
+    background: var(--paper);
+    color: var(--text);
+    font: var(--weight-regular) var(--type-body)/var(--leading-body) var(--font-ui);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-body);
+    word-break: keep-all;
+}
+h1, h2, h3, strong, b { color: var(--ink); font-weight: var(--weight-semibold) }
+h1, h2, h3 { line-height: var(--leading-title); letter-spacing: var(--tracking-title) }
+h1 { font-size: var(--type-title); font-weight: var(--weight-bold) }
+h2 { font-size: var(--type-heading) }
+h3 { font-size: var(--type-label) }
+a { text-decoration: none; color: inherit }
+button, select { color: inherit; background: none; font: inherit; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: var(--control-focus); outline-offset: var(--stroke-emphasis) }
+[hidden] { display: none !important }
+.muted, .more { color: var(--muted); font-size: var(--type-small) }
+.more { font-weight: var(--weight-medium); text-decoration: underline; text-underline-offset: var(--stroke-emphasis); text-decoration-color: var(--edge) }
+.more { color: var(--metric-color) }
+.more:hover { text-decoration-color: currentColor }
