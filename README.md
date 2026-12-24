@@ -41,6 +41,26 @@ java "-Dvaxcer.server.host=127.0.0.1" -jar target\hw-sence.jar
 IntelliJ에서는 `pom.xml`을 Maven 프로젝트로 열고 프로젝트 SDK와 Maven JDK를 25로 설정합니다.
 실행 클래스는 `com.snowykte0426.ApplicationKt`입니다.
 
+### 비밀번호로 로그인하기
+
+웹 서버를 시작할 때 `--password`로 비밀번호를 전달하면 로그인 화면이 표시됩니다. 아이디는 필요 없습니다.
+
+```sh
+java -Dvaxcer.server.host=127.0.0.1 -jar target/hw-sence.jar --password "$HW_SENCE_PASSWORD"
+```
+
+명령줄 인자는 프로세스 목록에 보일 수 있습니다. 서버에서는 실행 사용자만 읽을 수 있는 한 줄짜리 파일을 준비하고 경로를 전달하세요.
+
+```sh
+java -Dvaxcer.server.host=127.0.0.1 -jar target/hw-sence.jar --password-file /path/to/password
+```
+
+두 옵션 중 하나만 사용하세요. 빈 비밀번호나 읽을 수 없는 파일을 지정하면 시작하지 않습니다.
+옵션을 생략하면 로그인 없이 열리므로 로컬에서만 사용하세요. 수집기에는 로그인 옵션이 필요 없습니다.
+
+로그인 세션은 서버 메모리에 최대 12시간 동안 유지됩니다. 오른쪽 위 로그아웃 버튼으로 현재 세션을 종료할 수 있습니다.
+서버를 재시작하면 모든 세션이 종료되며, 비밀번호 파일을 바꾼 경우에도 서버를 다시 시작해야 합니다.
+
 ## Docker에서 실제 호스트 모니터링하기
 
 [Docker Desktop은 Linux VM 안에서 엔진을 실행합니다](https://docs.docker.com/desktop/features/networking/).
@@ -86,7 +106,7 @@ docker run --rm -p 127.0.0.1:18029:18029 hw-sence
 ## 네트워크 설정
 
 - 기본 포트는 [application.toml](src/main/resources/application.toml)에서 설정하며 `VAXCER_SERVER_PORT`로 바꿀 수 있습니다.
-- `/`, `/hw-sence/status`, `/hw-sence/status/` 모두 대시보드입니다. 프록시는 하위 `/live`와 `/static/` 경로까지 전달하세요. 접두사를 유지하거나 제거할 수 있습니다.
-- 앱에는 자체 인증이 없습니다. 앞의 예시는 로컬 접속만 허용합니다. 수집 파일과 웹 화면에는 프로세스 이름, 마운트 경로, 디스크 일련번호가 포함되므로 외부에 공개하려면 접근을 제한하는 프록시를 먼저 구성하세요.
+- `/`, `/hw-sence/status`, `/hw-sence/status/`에서 접속할 수 있습니다. 로그인 후에는 `/hw-sence/status/`로 이동합니다. 프록시는 하위 `live`, `login`, `logout`, `static/`까지 전달하세요. 접두사를 유지하거나 제거할 수 있습니다.
+- 수집 파일과 웹 화면에는 프로세스 이름, 마운트 경로, 디스크 일련번호가 포함됩니다. 외부 접속에는 비밀번호와 HTTPS를 사용하세요. 프록시에서는 원래 포트를 포함한 `Host`를 보존하고 `X-Forwarded-Proto`를 `https`로 설정하세요. 로그인 및 측정 응답은 캐시하지 마세요.
 
 [개발자 프로필](https://github.com/snowykte0426)

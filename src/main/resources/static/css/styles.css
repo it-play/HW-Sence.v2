@@ -1,4 +1,18 @@
 /* Dashboard layout. Appearance and behavior belong to components.css. */
+.login { display: grid; min-height: 100dvh; place-items: center; padding: var(--space-6) }
+.login main { width: min(100%, 22rem) }
+.login h1 { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8) }
+.login h1 img { width: var(--type-value) }
+.login h1::after { content: ""; flex: 1; height: var(--space-8); background: url('../image/trace.svg') right center / contain no-repeat }
+.login form { display: grid; gap: var(--space-2) }
+.login label, .login button { font-weight: var(--weight-semibold) }
+.login input, .login button { min-width: 0; height: var(--space-12); border-radius: var(--radius-control) }
+.login input { padding-inline: var(--space-3); font: inherit; font-size: 1rem; color: var(--ink); border: var(--control-border) }
+.login input[aria-invalid] { border-color: var(--warning) }
+.login p { font-size: var(--type-small); color: var(--warning) }
+.login button { margin-top: var(--space-3); background: var(--primary); color: var(--control-active-text) }
+.login button:hover { background: color-mix(in srgb, var(--primary) 85%, var(--ink)) }
+
 .shell { width: min(var(--shell-width), 100%); margin-inline: auto }
 .topbar { border-bottom: var(--divider) }
 .topbar .shell, .brand, .tools, .actions, .content-title { display: flex; align-items: center }

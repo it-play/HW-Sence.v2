@@ -13,7 +13,9 @@ class DashboardPathFilter : WebFilter {
     override suspend fun filter(request: HttpRequest, chain: FilterChain): HttpResponse {
         val localPath = when {
             request.path == DASHBOARD_PATH || request.path == "$DASHBOARD_PATH/" -> "/"
-            request.path == "$DASHBOARD_PATH/live" -> "/live"
+            request.path == "$DASHBOARD_PATH/live" ||
+                request.path == "$DASHBOARD_PATH/login" ||
+                request.path == "$DASHBOARD_PATH/logout" -> request.path.removePrefix(DASHBOARD_PATH)
             request.path.startsWith("$DASHBOARD_PATH/static/") -> request.path.removePrefix(DASHBOARD_PATH)
             else -> return chain.proceed(request)
         }

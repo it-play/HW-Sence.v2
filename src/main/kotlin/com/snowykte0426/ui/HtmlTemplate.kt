@@ -15,7 +15,7 @@ private val pages = mapOf(
     "overview" to "성능", "compare" to "지표 비교", "processes" to "프로세스", "hardware" to "하드웨어"
 )
 
-internal fun HTML.dashboard(report: Report) {
+internal fun HTML.dashboard(report: Report, authenticated: Boolean) {
     lang = "ko"
     head {
         meta(charset = "utf-8")
@@ -50,6 +50,11 @@ internal fun HTML.dashboard(report: Report) {
                 div("tools") {
                     iconButton("theme", "다크 모드", Icon.MOON, Icon.SUN)
                     iconLink("https://github.com/it-play/HW-Sence.v2", "GitHub 저장소", Icon.GITHUB)
+                    if (authenticated) {
+                        form(action = "logout", method = FormMethod.post) {
+                            iconButton("logout", "로그아웃", Icon.LOGOUT, type = ButtonType.submit)
+                        }
+                    }
                 }
             }
         }

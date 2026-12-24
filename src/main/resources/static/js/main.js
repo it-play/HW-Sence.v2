@@ -89,6 +89,10 @@ async function refresh(manual = false) {
     if (manual) button.classList.add('busy');
     try {
         const response = await fetch('live', {cache: 'no-store', signal: pending.signal});
+        if (response.status === 401) {
+            location.replace(document.baseURI);
+            return;
+        }
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const template = document.createElement('template');
         template.innerHTML = await response.text();
@@ -145,6 +149,9 @@ $('#theme').onclick = () => {
     try { localStorage.setItem('hw-sence-theme', dark ? 'dark' : 'light'); } catch {}
 };
 window.addEventListener('hashchange', navigate);
+window.addEventListener('pageshow', event => {
+    if (event.persisted && $('#logout')) location.reload();
+});
 window.addEventListener('resize', charts.draw);
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden && $('#interval').value !== '0') refresh();

@@ -3,7 +3,7 @@ package com.snowykte0426.ui.design
 import kotlinx.html.*
 
 internal enum class Icon(val symbol: String) {
-    REFRESH("refresh"), DOWN("down"), MOON("moon"), SUN("sun"), GITHUB("github")
+    REFRESH("refresh"), DOWN("down"), MOON("moon"), SUN("sun"), GITHUB("github"), LOGOUT("logout")
 }
 
 // Only allow the fixed names in the local SVG sprite inside this raw SVG fragment.
@@ -14,8 +14,10 @@ private fun FlowOrPhrasingContent.icon(icon: Icon) {
     }
 }
 
-internal fun FlowContent.iconButton(key: String, label: String, icon: Icon, alternate: Icon? = null) {
-    button(type = ButtonType.button, classes = "icon-button") {
+internal fun FlowContent.iconButton(
+    key: String, label: String, icon: Icon, alternate: Icon? = null, type: ButtonType = ButtonType.button
+) {
+    button(type = type, classes = "icon-button") {
         id = key
         attributes["aria-label"] = label
         title = label
